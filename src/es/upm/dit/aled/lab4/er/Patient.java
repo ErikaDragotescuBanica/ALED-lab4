@@ -153,7 +153,17 @@ public class Patient extends Thread {
 	 * Area.
 	 */
 	private void attendedAtLocation() {
-		// TODO
+
+	    try {
+	        System.out.println("Patient " + number
+	                + " is being attended at " + location);
+	        // El hilo espera el tiempo de atención asignado al área
+	        Thread.sleep(location.getTime());
+	    } catch (InterruptedException e) {
+	        e.printStackTrace();
+	        // Restauramos el estado de interrupción del hilo.
+	        Thread.currentThread().interrupt();
+	    }
 	}
 
 	/**
