@@ -172,8 +172,27 @@ public class Patient extends Thread {
 	 * the protocol is reached. At that point, the Patient is removed from the GUI.
 	 */
 	@Override
+	@Override
 	public void run() {
-		// TODO
+
+	    
+	    attendedAtLocation();
+
+	    while (indexProtocol < protocol.size()) {
+
+	
+	        advanceProtocol();
+
+	 
+
+	        attendedAtLocation();
+	    }
+
+
+	    EmergencyRoomGUI.getInstance().removePatient(this);
+
+	    System.out.println("Patient " + number
+	            + " protocol finished at " + location);
 	}
 
 }
