@@ -123,7 +123,11 @@ public class EmergencyRoom {
 	 * @param patient The Patient.
 	 */
 	public void admit(Patient patient) {
-		// TODO
+
+	    // Iniciamos el hilo del paciente para ejecutar su protocolo
+	    patient.start();
+
+	    System.out.println("Patient " + patient.getNumber() + " has been admitted.");
 	}
 
 	/**
