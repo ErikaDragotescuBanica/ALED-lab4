@@ -130,7 +130,21 @@ public class Patient extends Thread {
 	 * movement is animated by the GUI and the index is increased by one.
 	 */
 	private void advanceProtocol() {
-		// TODO
+
+	    // Recuperamos el siguiente traslado del protocolo
+	    Transfer transfer = protocol.get(indexProtocol);
+
+	    // Avanzamos al siguiente paso del protocolo
+	    indexProtocol++;
+
+	    System.out.println("Patient " + number + " is moving from "
+	            + location + " to " + transfer.getTo());
+
+	    // Animamos el movimiento del paciente hacia la nueva área
+	    EmergencyRoomGUI.getInstance().animateTransfer(this, transfer);
+
+	    // Actualizamos la ubicación actual del paciente
+	    this.location = transfer.getTo();
 	}
 
 	/**
