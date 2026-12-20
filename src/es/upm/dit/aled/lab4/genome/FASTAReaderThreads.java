@@ -115,8 +115,66 @@ public class FASTAReaderThreads {
 	 *         pattern in the data.
 	 */
 	public List<Integer> search(byte[] pattern) {
-		// TODO
-		return null;
+
+	  
+	    List<Integer> resultados = new ArrayList<>();
+
+	
+	    if (content == null || pattern == null || pattern.length == 0
+	            || pattern.length > validBytes) {
+	        return resultados;
+	    }
+
+	    int cores = Math.min(
+	            Runtime.getRuntime().availableProcessors(), validBytes);
+
+	    System.out.println("Using " + cores + " cores.");
+
+	    ExecutorService executor = Executors.newFixedThreadPool(cores);
+
+	    List<Future<List<Integer>>> futures = new ArrayList<>();
+
+	    int tamanoSegmento = (validBytes + cores - 1) / cores;
+
+	    for (int i = 0; i < cores; i++) {
+
+	        int lo = i * tamanoSegmento;
+	        int hi = Math.min(lo + tamanoSegmento, validBytes);
+
+	        if (lo >= hi) {
+	            break;
+	        }
+
+	        Callable<List<Integer>> tarea =
+	                new FASTASearchCallable(this, lo, hi, pattern);
+
+	 
+	        futures.add(executor.submit(tarea));
+	    }
+
+	    try {
+
+	        for (Future<List<Integer>> futuro : futures) {
+
+	            List<Integer> resultadoParcial = futuro.get();
+
+	   
+	            resultados.addAll(resultadoParcial);
+	        }
+
+	    } catch (InterruptedException e) {
+	        Thread.currentThread().interrupt();
+	        e.printStackTrace();
+
+	    } catch (java.util.concurrent.ExecutionException e) {
+	        e.printStackTrace();
+
+	    } finally {
+	   
+	        executor.shutdown();
+	    }
+
+	    return resultados;
 	}
 
 	public static void main(String[] args) {
