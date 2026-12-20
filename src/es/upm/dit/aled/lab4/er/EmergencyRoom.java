@@ -136,7 +136,15 @@ public class EmergencyRoom {
 	 * @param patient The Patient.
 	 */
 	public void waitForDischarge(Patient patient) {
-		// TODO
+
+	    try {
+	        // Esperamos hasta que el hilo del paciente termine
+	        patient.join();
+	        System.out.println("Patient " 
+	    } catch (InterruptedException e) {
+	        // Conservamos la interrupción si se interrumpe la espera.
+	        Thread.currentThread().interrupt();
+	    }
 	}
 
 }
